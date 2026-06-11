@@ -1,0 +1,36 @@
+@model MezunTakip.Models.MezunProfil
+@{
+    ViewData["Title"] = "Profil Düzenle";
+}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h3 class="text-center text-teal fw-bold mb-4"><i class="bi bi-pencil me-2"></i>Profil Düzenle</h3>
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Mezuniyet Yılı</label>
+                        <input asp-for="MezuniyetYili" type="number" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Bölüm</label>
+                        <input asp-for="Bolum" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Şu Anki Şirket</label>
+                        <input asp-for="SuAnkiSirket" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ünvan</label>
+                        <input asp-for="Unvan" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">LinkedIn Link</label>
+                        <input asp-for="LinkedInLink" class="form-control" />
+                    </div>
+                    <button type="submit" class="btn btn-teal w-100"><i class="bi bi-save me-1"></i>Güncelle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

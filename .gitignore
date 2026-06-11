@@ -1,0 +1,48 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstats
+*.userprefs
+
+## NuGet
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nupkg
+**/packages/**
+nupkg/
+
+## Build
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio
+.vs/
+*.sln.ide/
+*.sln.ide/
+*.sln.ide/
+
+## Rider
+.idea/
+*.sln.iml
+
+## Miscellaneous
+*.log
+*.tmp
+*.swp
+*.bak
+*.cache
+*.pid
+*.seed
+*.pid.lock
+appsettings.Development.json

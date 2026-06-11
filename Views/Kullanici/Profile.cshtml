@@ -1,0 +1,21 @@
+@model MezunTakip.Models.Kullanici
+@{
+    ViewData["Title"] = "Profilim";
+}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card p-4">
+                <h3 class="text-center text-teal fw-bold mb-4"><i class="bi bi-person-fill me-2"></i>Profilim</h3>
+                <table class="table table-borderless">
+                    <tr><th class="text-teal">Ad Soyad</th><td>@Model.AdSoyad</td></tr>
+                    <tr><th class="text-teal">Email</th><td>@Model.Email</td></tr>
+                    <tr><th class="text-teal">Rol</th><td><span class="badge bg-teal-soft text-teal">@Model.Rol</span></td></tr>
+                    <tr><th class="text-teal">Telefon</th><td>@(Model.Telefon ?? "-")</td></tr>
+                    <tr><th class="text-teal">Kayıt Tarihi</th><td>@Model.KayitTarihi.ToShortDateString()</td></tr>
+                </table>
+                <a asp-controller="MezunProfil" asp-action="Edit" class="btn btn-teal"><i class="bi bi-pencil me-1"></i>Profil Düzenle</a>
+            </div>
+        </div>
+    </div>
+</div>

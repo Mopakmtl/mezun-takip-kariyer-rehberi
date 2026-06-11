@@ -1,0 +1,66 @@
+@model IEnumerable<MezunTakip.Models.IsIlani>
+@{
+    ViewData["Title"] = "İş İlanları";
+}
+<div class="container mt-4">
+    <h3 class="fw-bold text-teal mb-4"><i class="bi bi-briefcase me-2"></i>İş İlanları</h3>
+    <div class="card p-3 mb-4">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <input type="text" name="sirket" class="form-control" placeholder="Şirket adı ile filtrele..." value="@ViewBag.Sirket" />
+            </div>
+            <div class="col-md-4">
+                <select name="kategoriId" class="form-select">
+                    <option value="">Tüm Kategoriler</option>
+                    @foreach (var kat in ViewBag.Kategoriler)
+                    {
+                        <option value="@kat.Id" selected="@(ViewBag.KategoriId == kat.Id)">@kat.Ad</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-teal w-100"><i class="bi bi-search me-1"></i>Filtrele</button>
+            </div>
+            <div class="col-md-2">
+                <a asp-action="Create" class="btn btn-teal w-100"><i class="bi bi-plus-circle me-1"></i>Yeni İlan</a>
+            </div>
+        </form>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">Henüz iş ilanı bulunmamaktadır.</div>
+    }
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="bg-teal-soft text-teal">
+                <tr>
+                    <th>Başlık</th>
+                    <th>Şirket</th>
+                    <th>Kategori</th>
+                    <th>Yayın Tarihi</th>
+                    <th>Yayınlayan</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ilan in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@ilan.Baslik</td>
+                        <td>@ilan.Sirket</td>
+                        <td><span class="badge bg-teal-soft text-teal">@ilan.Kategori?.Ad</span></td>
+                        <td>@ilan.YayinTarihi.ToShortDateString()</td>
+                        <td>@ilan.Kullanici?.AdSoyad</td>
+                        <td>
+                            @if (Context.Session.GetInt32("KullaniciId") == ilan.KullaniciId)
+                            {
+                                <a asp-action="Edit" asp-route-id="@ilan.Id" class="btn btn-sm btn-outline-teal"><i class="bi bi-pencil"></i></a>
+                                <a asp-action="Delete" asp-route-id="@ilan.Id" class="btn btn-sm btn-outline-danger" onclick="return confirm('Silmek istediğinize emin misiniz?')"><i class="bi bi-trash"></i></a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
